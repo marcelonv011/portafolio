@@ -1,5 +1,6 @@
 import avatar from "../assets/avatar.png";
-import { useEffect } from "react";
+import ptBR from "./ptBR.json";
+import { useEffect, useState } from "react";
 import { initIntro } from "./intro";
 import "./portfolio.css";
 
@@ -22,16 +23,31 @@ const skills = [
   ["Trabajo en equipo","Control de versiones con Git y GitHub, revisión de código, planificación con Scrum y seguimiento de tareas en Kanban."]
 ];
 export default function App() {
+  const [language, setLanguage] = useState(() => {
+    try { return localStorage.getItem("portfolio-language") === "pt-BR" ? "pt-BR" : "es"; }
+    catch { return "es"; }
+  });
+  const [entered, setEntered] = useState(false);
+  const t = text => language === "pt-BR" ? (ptBR[text] ?? text) : text;
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = "Marcelo Nicolás Luján Villalba · " + (language === "es" ? "Ingeniero de Software" : "Engenheiro de Software");
+    try { localStorage.setItem("portfolio-language", language); } catch { /* Storage may be disabled. */ }
+  }, [language]);
   useEffect(initIntro, []);
   return <>
-    <a className="skip" href="#about">Saltar al contenido</a>
-    <div className="reading-progress" aria-hidden="true"/><header><div className="wrap bar"><a className="brand" href="#about">MV<span>.</span></a><nav aria-label="Principal"><a href="#perfil">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#tecnologias">Tecnologías</a><a href="#contact">Contacto</a></nav></div></header>
+    <div className="language-bar"><div role="group" aria-label="Idioma">
+      <button lang="es" aria-pressed={language === "es"} onClick={() => setLanguage("es")}>Español</button>
+      <button lang="pt-BR" aria-pressed={language === "pt-BR"} onClick={() => setLanguage("pt-BR")}>Português</button>
+    </div></div>
+    <a className="skip" href="#about">{t("Saltar al contenido")}</a>
+    <div className="reading-progress" aria-hidden="true"/><header><div className="wrap bar"><a className="brand" href="#about">MV<span>.</span></a><nav aria-label="Principal"><a href="#perfil">{t("Sobre mí")}</a><a href="#proyectos">{t("Proyectos")}</a><a href="#tecnologias">{t("Tecnologías")}</a><a href="#contact">{t("Contacto")}</a></nav></div></header>
     <main>
-      <div className="hero-stage"><canvas className="mesh" aria-hidden="true"></canvas><section id="about" className="wrap hero"><div><p className="saludo">Hola, mi nombre es</p><h1>Marcelo Nicolás<br/><em>Luján Villalba.</em></h1><p className="profesion">Soy ingeniero en software.</p><button className="button enter" type="button">Saber más de mí ↓</button></div></section></div><section className="wrap about-panel" id="perfil"><div className="character"><img src={avatar} alt="Mi avatar saludando"/></div><div><h2>Sobre mí</h2><p>Soy ingeniero de software, graduado de UniAmérica. Durante la carrera aprendí a diseñar aplicaciones, modelar bases de datos, probar código y desplegar servicios en la nube. Lo que más disfruto es conectar esas piezas. Me gusta trabajar con Java y Spring Boot para construir APIs y con React para darles una interfaz que la gente pueda usar.</p></div><ul className="toolkit" aria-label="Tecnologías que uso"><li>React</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Docker</li><li>AWS</li></ul></section>
-      <section className="wrap section" id="proyectos"><h2>Proyectos seleccionados</h2><div className="grid">{projects.map(([name,area,description,stack,url,action])=><article key={name} id={name === "Aksor" ? "aksor" : undefined}><p className="label">{area}</p><h3>{name}</h3><p>{description}</p><ul className="tags">{stack.split(" · ").map(tool=><li key={tool}>{tool}</li>)}</ul><div className="actions">{name === "LinkNix" && <a className="link" href="https://linknix.vercel.app/">Abrir dashboard ↗</a>}{name === "Consumidor.gov.br" && <a className="link" href="https://marcelonv011-dashboardtratamento-app-suv5rv.streamlit.app/">Explorar tablero ↗</a>}{name === "Aksor" && <a className="link" href="https://github.com/marcelonv011/aksorlanding">Ver presentación ↗</a>}{url && <a className="link" href={url} aria-label={action+" de "+name}>{action} ↗</a>}</div></article>)}</div></section>
-      <aside className="paper wrap"><div><p className="label">Publicación científica</p><h2><span className="award" aria-hidden="true">★</span> Revista Pleiade</h2><p>Participé como autor en una publicación científica.</p></div><a className="button" href="https://pleiade.uniamerica.br/index.php/pleiade/article/view/1271">Leer el artículo ↗</a></aside>
-      <section className="wrap section" id="tecnologias"><h2>Conocimientos técnicos</h2><dl>{skills.map(([area,items])=><div key={area}><dt>{area}</dt><dd>{items}</dd></div>)}</dl></section>
+      <div className="hero-stage"><canvas className="mesh" aria-hidden="true"></canvas><section id="about" className="wrap hero"><div><p className="saludo">{t("Hola, mi nombre es")}</p><h1>Marcelo Nicolás<br/><em>Luján Villalba.</em></h1><p className="profesion">{t("Soy ingeniero en software.")}</p><button className="button enter" type="button" onClick={() => setEntered(true)}>{t(entered ? "Explorar proyectos ↓" : "Saber más de mí ↓")}</button></div></section></div><section className="wrap about-panel" id="perfil"><div className="character"><img src={avatar} alt={t("Mi avatar saludando")}/></div><div><h2>{t("Sobre mí")}</h2><p>{t("Soy ingeniero de software, graduado de UniAmérica. Durante la carrera aprendí a diseñar aplicaciones, modelar bases de datos, probar código y desplegar servicios en la nube. Lo que más disfruto es conectar esas piezas. Me gusta trabajar con Java y Spring Boot para construir APIs y con React para darles una interfaz que la gente pueda usar.")}</p></div><ul className="toolkit" aria-label={t("Tecnologías que uso")}><li>React</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Docker</li><li>AWS</li></ul></section>
+      <section className="wrap section" id="proyectos"><h2>{t("Proyectos seleccionados")}</h2><div className="grid">{projects.map(([name,area,description,stack,url,action])=><article key={name} id={name === "Aksor" ? "aksor" : undefined}><p className="label">{t(area)}</p><h3>{t(name)}</h3><p>{t(description)}</p><ul className="tags">{stack.split(" · ").map(tool=><li key={tool}>{t(tool)}</li>)}</ul><div className="actions">{name === "LinkNix" && <a className="link" href="https://linknix.vercel.app/">{t("Abrir dashboard ↗")}</a>}{name === "Consumidor.gov.br" && <a className="link" href="https://marcelonv011-dashboardtratamento-app-suv5rv.streamlit.app/">{t("Explorar tablero ↗")}</a>}{name === "Aksor" && <a className="link" href="https://github.com/marcelonv011/aksorlanding">{t("Ver presentación ↗")}</a>}{url && <a className="link" href={url} aria-label={t(action)+" · "+t(name)}>{t(action)} ↗</a>}</div></article>)}</div></section>
+      <aside className="paper wrap"><div><p className="label">{t("Publicación científica")}</p><h2><span className="award" aria-hidden="true">★</span> Revista Pleiade</h2><p>{t("Participé como autor en una publicación científica.")}</p></div><a className="button" href="https://pleiade.uniamerica.br/index.php/pleiade/article/view/1271">{t("Leer el artículo ↗")}</a></aside>
+      <section className="wrap section" id="tecnologias"><h2>{t("Conocimientos técnicos")}</h2><dl>{skills.map(([area,items])=><div key={t(area)}><dt>{t(area)}</dt><dd>{t(items)}</dd></div>)}</dl></section>
     </main>
-    <footer id="contact"><div className="wrap"><h2>Hablemos.</h2><a className="mail" href="mailto:marcelonv011@gmail.com">marcelonv011@gmail.com ↗</a><div className="social"><a href="https://www.linkedin.com/in/marcelo-nicolas-villalba-83bb16269/">LinkedIn ↗</a><a href="https://github.com/marcelonv011">GitHub ↗</a></div></div></footer>
+    <footer id="contact"><div className="wrap"><h2>{t("Hablemos.")}</h2><a className="mail" href="mailto:marcelonv011@gmail.com">marcelonv011@gmail.com ↗</a><div className="social"><a href="https://www.linkedin.com/in/marcelo-nicolas-villalba-83bb16269/">LinkedIn ↗</a><a href="https://github.com/marcelonv011">GitHub ↗</a></div></div></footer>
   </>;
 }

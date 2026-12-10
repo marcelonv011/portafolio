@@ -6,7 +6,6 @@ const stage=document.querySelector('.hero-stage');
 const enter=document.querySelector('.enter');
 listen(enter,'click',()=>{
  document.body.classList.remove('at-entry');
- enter.textContent='Explorar proyectos ↓';
  const target=document.querySelector(enter.dataset.open?'#proyectos':'#perfil');
  enter.dataset.open='true';
  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
