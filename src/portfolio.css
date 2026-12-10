@@ -70,3 +70,22 @@ article{overflow:hidden;box-shadow:0 6px 22px #152d1e08}
 }
 @keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes orbit{from{transform:rotate(6deg)}to{transform:rotate(-16deg)}}
+
+.hero-stage{position:relative;isolation:isolate;overflow:hidden}
+.hero-stage::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 70% 25%,#7dba8240,transparent 32%),radial-gradient(ellipse at 12% 76%,#227b794f,transparent 40%)}
+.hero h1{font-size:clamp(2.85rem,6.7vw,6.2rem)}
+.dashboard-preview{display:grid;align-content:center;background:#101116;border-radius:8px;width:100%;min-height:106px;margin-bottom:22px}
+.dashboard-preview img{display:block;width:100%}
+.cover-6{--ink:#b9d9ff;--base:#223f56}.cover-7{--ink:#ffe0b7;--base:#64374a}
+@media(prefers-reduced-motion:no-preference){
+  .hero-stage::before{animation:aurora 4.5s ease-out both}
+  @supports(animation-timeline:scroll()){
+    .reading-progress{position:fixed;z-index:5;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#b9ea84,#40a594);transform-origin:left;animation:reading linear both;animation-timeline:scroll()}
+  }
+  @supports(animation-timeline:view()){
+    .cover span{animation:monogram linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  }
+}
+@keyframes aurora{from{transform:translate(-7%,5%) scale(.92)}to{transform:translate(0) scale(1)}}
+@keyframes reading{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes monogram{from{transform:translateX(-12px) rotate(-9deg)}to{transform:translateX(0) rotate(0)}}
