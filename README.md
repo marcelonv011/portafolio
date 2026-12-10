@@ -17,7 +17,7 @@ Portafolio personal con proyectos de desarrollo full-stack, inteligencia artific
 | [StagEase API](https://github.com/StagEase/stagease_api) | Java 17, Spring Boot 3, Spring Security, Keycloak, Spring Data JPA, PostgreSQL, Maven y JUnit |
 | [Aksor](https://github.com/marcelonv011/aksorlanding) | Registro de asistencia con QR dinámico, prototipado y pruebas de usabilidad |
 
-Entrega final de Inteligencia de Negocios: análisis de 307.117 reclamos de marzo de 2026 con filtros por estado y segmento de mercado. [Explorar el tablero en Streamlit](https://marcelonv011-dashboardtratamento-app-suv5rv.streamlit.app/)
+Proyecto de tratamiento y visualización de datos. Desarrollamos indicadores a partir de 307.117 reclamos de marzo de 2026 con filtros por estado y segmento de mercado. [Explorar el tablero en Streamlit](https://marcelonv011-dashboardtratamento-app-suv5rv.streamlit.app/)
 
 ## Infraestructura de Fightclub
 
