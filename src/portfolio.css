@@ -26,3 +26,18 @@ footer{background:#241b30;color:white;padding:55px 0}.mail{font-size:clamp(1.15r
 @keyframes lift{from{opacity:.35;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes unfold{from{opacity:.2;transform:translateY(30px) rotate(-7deg) scale(.94)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Nocturno: luz ambiental y reflejos sobre superficies oscuras. */
+:root{color-scheme:dark;--ink:#fbf4ff;--accent:#ff86de;--line:#493049;background:#100c16}
+header{background:#100c16}.brand span{color:#ff50c1}
+.hero-stage{position:relative;isolation:isolate;overflow:hidden;background:#100c16}
+.hero-stage::before{content:"";position:absolute;inset:-18%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 64%,#8825bd6b,transparent 36%),radial-gradient(ellipse at 23% 21%,#bb126e46,transparent 38%)}
+.hero h1{font-family:Outfit,Arial,sans-serif;font-weight:700;letter-spacing:-.065em}.hero em{display:inline-block;font-family:inherit;font-style:normal;font-weight:inherit;background:linear-gradient(105deg,#ffb7e8,#ff55bd 42%,#bb8aff 85%);background-clip:text;color:transparent}
+.label,.link{color:#ff9ddd}.intro,dd,article>p:not(.label){color:#ddcfe3}
+.button{background:linear-gradient(110deg,#af196e,#7330b7);border:1px solid #fc8fda;box-shadow:0 5px 30px #d5149c36;font-weight:600}
+.showcase{background:radial-gradient(ellipse at 70% 25%,#cd28a6,transparent 44%),linear-gradient(137deg,#21142b,#592b7c 58%,#a82775);border:1px solid #ef82e3;box-shadow:0 0 48px #bc39d42a;border-radius:34px}.showcase span{background:#160e22ee;color:#fff;border:1px solid #925c98}.showcase img{filter:drop-shadow(8px 15px 14px #120719aa)}
+.grid{border:0;gap:20px}article{padding:clamp(22px,3vw,38px);border:1px solid #553758;border-radius:20px;background:linear-gradient(145deg,#25172a,#17121e 65%)}article h3{font-family:Outfit,Arial,sans-serif;font-weight:600;letter-spacing:-.04em}
+.tags li{background:#33233e;color:#e9d5fa}.paper{background:linear-gradient(115deg,#431835,#2c164a);border:1px solid #a65ba0}footer{background:radial-gradient(at 88% 100%,#4b1d60,transparent 55%),#170f20}.skip{background:#23132b}
+@media(prefers-reduced-motion:no-preference){.hero-stage::before{animation:night-glow 8s ease-in-out infinite alternate}.showcase{transition:box-shadow .45s}.showcase:hover{box-shadow:0 0 55px #d32bd052}article{transition:border-color .3s,box-shadow .3s}article:focus-within,article:hover{border-color:#bc72b8;box-shadow:0 10px 35px #b035a31f}}
+@keyframes night-glow{to{transform:translate(4%,-3%) scale(1.09)}}
+@media(forced-colors:active){.hero em{color:CanvasText}}
