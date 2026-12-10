@@ -13,11 +13,17 @@ Portafolio personal con proyectos de desarrollo full-stack, inteligencia artific
 | [Copa Kenia](https://github.com/marcelonv011/copakenianew) | React, Vite, Firebase, React Router, Tailwind CSS, TanStack Query y Framer Motion |
 | [ToDo en Azure](https://github.com/marcelonv011/todo-app) | Terraform, Ansible, Docker y GitHub Actions |
 | [Consumidor.gov.br](https://github.com/marcelonv011/dashboardtratamento) | Python, Streamlit, pandas, Matplotlib, Seaborn y ETL |
-| [Fightclub](https://github.com/Sono-backdoend/fightclub) | AWS EC2, IAM, Kubernetes, Minikube, Docker, PostgreSQL y Prisma |
+| [Fightclub](https://github.com/Sono-backdoend/fightclub) | AWS EC2, Amazon ECR, IAM, grupos de seguridad, GitHub Actions, Kubernetes, Minikube, Docker, PostgreSQL y Prisma |
 | [StagEase API](https://github.com/StagEase/stagease_api) | Java 17, Spring Boot 3, Spring Security, Keycloak, Spring Data JPA, PostgreSQL, Maven y JUnit |
 | [Aksor](https://github.com/marcelonv011/aksorlanding) | Registro de asistencia con QR dinámico, prototipado y pruebas de usabilidad |
 
 Entrega final de Inteligencia de Negocios: análisis de 307.117 reclamos de marzo de 2026 con filtros por estado y segmento de mercado. [Explorar el tablero en Streamlit](https://marcelonv011-dashboardtratamento-app-suv5rv.streamlit.app/)
+
+## Infraestructura de Fightclub
+
+Preparamos las instancias EC2 con acceso SSH y configuramos los grupos de seguridad para exponer el frontend por HTTP. Publicamos imágenes Docker en un registro privado de Amazon ECR y automatizamos la actualización del frontend en EC2 con GitHub Actions, un usuario IAM y credenciales guardadas en GitHub Secrets. [Pipeline de despliegue](https://github.com/Sono-backdoend/frontend/issues/39) · [Registro de la imagen del backend](https://github.com/Sono-backdoend/backend/issues/12)
+
+En la etapa local con Minikube, el frontend de Next.js distribuía las llamadas entre tres réplicas de la API mediante un Service. PostgreSQL conservaba los datos en un volumen persistente y Prisma aplicaba las migraciones antes de iniciar la API. [Arquitectura y evidencias](https://github.com/Sono-backdoend/fightclub)
 
 ## Publicaciones
 
