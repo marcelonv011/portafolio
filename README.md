@@ -9,10 +9,10 @@ Portafolio personal con proyectos de desarrollo full-stack, inteligencia artific
 | Proyecto | Tecnologías principales |
 | --- | --- |
 | ConectCity | React, Firebase, Node.js, Express y Mercado Pago |
-| LinkNix | Java 21, Spring Boot, Maven y modelos de lenguaje |
-| Copa Kenia | React, Firestore, Tailwind CSS y TanStack Query |
-| ToDo en Azure | Terraform, Ansible, Docker y GitHub Actions |
-| Consumidor.gov.br | Power BI, Streamlit y ETL |
+| [LinkNix API](https://github.com/marcelonv011/linknix_api) y [dashboard](https://linknix.vercel.app/), desarrollados con Lilian Castanha | Java 21, Spring Boot, Maven, PostgreSQL y modelos de lenguaje |
+| [Copa Kenia](https://github.com/marcelonv011/copakenianew) | React, Vite, Firebase, React Router, Tailwind CSS, TanStack Query y Framer Motion |
+| [ToDo en Azure](https://github.com/marcelonv011/todo-app) | Terraform, Ansible, Docker y GitHub Actions |
+| [Consumidor.gov.br](https://github.com/marcelonv011/dashboardtratamento) | Python, Streamlit, pandas, Matplotlib, Seaborn y ETL |
 | Fightclub | Kubernetes, Minikube, Docker, PostgreSQL y Prisma |
 
 ## Publicación científica
