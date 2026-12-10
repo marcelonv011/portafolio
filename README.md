@@ -14,8 +14,13 @@ Portafolio personal con proyectos de desarrollo full-stack, inteligencia artific
 | [ToDo en Azure](https://github.com/marcelonv011/todo-app) | Terraform, Ansible, Docker y GitHub Actions |
 | [Consumidor.gov.br](https://github.com/marcelonv011/dashboardtratamento) | Python, Streamlit, pandas, Matplotlib, Seaborn y ETL |
 | Fightclub | Kubernetes, Minikube, Docker, PostgreSQL y Prisma |
+| [StagEase API](https://github.com/StagEase/stagease_api) | Java 17, Spring Boot 3, Spring Security, Keycloak, Spring Data JPA, PostgreSQL, Maven y JUnit |
+| [Aksor](https://github.com/marcelonv011/aksorlanding) | Registro de asistencia con QR dinámico, prototipado y pruebas de usabilidad |
 
-## Publicación científica
+## Publicaciones
+
+**Aksor: Sistema inteligente de marcação de presença**. Trabajo en coautoría publicado en los anales de la XIII Mostra de UniAmérica, pág. 95. [Leer el trabajo](https://uniamerica.br/doc-anais/anais-da-xiii-mostra.pdf#page=98)
+
 
 [Leer el artículo en la Revista Pleiade de UniAmérica](https://pleiade.uniamerica.br/index.php/pleiade/article/view/1271)
 
