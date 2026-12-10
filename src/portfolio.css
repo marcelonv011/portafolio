@@ -55,7 +55,7 @@ header{border-color:#34504b}
 .portrait img{position:relative}
 article{overflow:hidden;box-shadow:0 6px 22px #152d1e08}
 .cover{--ink:#bdf1a7;--base:#174a40;position:relative;align-self:stretch;isolation:isolate;overflow:hidden;background:var(--base);color:var(--ink);height:106px;margin:calc(-1 * clamp(20px,2.4vw,34px)) calc(-1 * clamp(20px,2.4vw,34px)) 22px}
-.cover::after{content:"";position:absolute;inset:-65% -12% -80% 23%;background:repeating-radial-gradient(ellipse at 100% 45%,transparent 0 11px,currentColor 12px 14px);transform:rotate(-19deg);opacity:.7;z-index:-1}
+.cover::after{display:none}
 .cover span{position:absolute;bottom:4px;left:22px;font:italic 58px Georgia,serif;letter-spacing:-.1em}
 .cover-1{--ink:#edcaff;--base:#4c355d}.cover-2{--ink:#ffce99;--base:#8d3925}.cover-3{--ink:#b8eaff;--base:#245770}.cover-4{--ink:#f2e990;--base:#4b5331}.cover-5{--ink:#f4b4b4;--base:#603a44}
 .actions{margin-top:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -64,8 +64,8 @@ article{overflow:hidden;box-shadow:0 6px 22px #152d1e08}
   .hero>div{animation:arrive .75s ease-out backwards}
   .hero .portrait{animation-delay:.12s}
   .portrait::before{animation:orbit 4s ease-in-out both}
-  article,.button,.cover::after{transition:transform .3s ease,box-shadow .3s ease}
-  @media(hover:hover){article:hover,article:focus-within{transform:translateY(-5px);box-shadow:0 14px 34px #1d38201c}article:hover .cover::after{transform:rotate(-10deg) scale(1.08)}.button:hover{transform:translateY(-2px)}}
+  article,.button,.cover::after{display:none}
+  @media(hover:hover){article:hover,article:focus-within{transform:translateY(-5px);box-shadow:0 14px 34px #1d38201c}article:hover .cover::after{display:none}.button:hover{transform:translateY(-2px)}}
   @supports(animation-timeline:view()){.paper,dl>div{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 85%}}
 }
 @keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
@@ -125,3 +125,19 @@ article{overflow:hidden;box-shadow:0 6px 22px #152d1e08}
 @keyframes name-enter{from{clip-path:inset(0 0 100%);transform:translateY(.16em)}to{clip-path:inset(-15%);transform:translateY(0)}}
 @keyframes card-enter{from{translate:0 16px;opacity:.78}to{translate:0 0;opacity:1}}
 @media(forced-colors:active){.hero em{color:CanvasText}}
+
+.cover{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--ink) 18%,var(--base)),var(--base) 78%)}
+.cover svg{display:block;width:100%;height:100%;max-width:360px;padding:8px;stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.cover svg circle{fill:var(--base)}
+@media(prefers-reduced-motion:no-preference){
+ .float-art{animation:illustration-float 3.4s ease-in-out infinite alternate}
+ .signal-art{animation:signal-travel 3s ease-in-out infinite alternate}
+ .ball-art{animation:ball-travel 3.8s ease-in-out infinite alternate}
+ .lamp-art{animation:lamp-pulse 2.5s ease-in-out infinite alternate}
+ .scan-art{animation:scan-pass 2.8s ease-in-out infinite alternate}
+}
+@keyframes illustration-float{to{transform:translateY(-5px)}}
+@keyframes signal-travel{to{transform:translateX(108px)}}
+@keyframes ball-travel{50%{transform:translate(48px,-18px)}to{transform:translate(96px,6px)}}
+@keyframes lamp-pulse{to{fill:var(--ink)}}
+@keyframes scan-pass{from{transform:translateY(-25px)}to{transform:translateY(27px)}}
